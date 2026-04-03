@@ -1,0 +1,68 @@
+<div class="container">
+  <!-- Left List -->
+  <div class="list-container section">
+    @for (item of leftList; track $index) {
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        [checked]="item.selected"
+        (change)="toggleSelection(item)"
+      />
+      <span>{{ item.name }}</span>
+    </label>
+    }
+  </div>
+
+  <!-- Transfer Buttons (center column) -->
+  <div class="transfer-buttons section">
+    <!-- Single arrow buttons (selected only) -->
+    <button
+      [disabled]="!leftHasSelected"
+      (click)="transferSelectedLeftToRight()"
+      class="transfer-btn single"
+    >
+      >
+    </button>
+
+    <!-- Double arrow buttons (all items) -->
+    <button
+      [disabled]="!leftHasItems"
+      (click)="transferAllLeftToRight()"
+      class="transfer-btn double"
+    >
+      >>
+    </button>
+
+    <!-- Single arrow buttons (selected only) -->
+    <button
+      [disabled]="!rightHasSelected"
+      (click)="transferSelectedRightToLeft()"
+      class="transfer-btn single"
+    >
+      <
+    </button>
+
+    <!-- Double arrow buttons (all items) -->
+    <button
+      [disabled]="!rightHasItems"
+      (click)="transferAllRightToLeft()"
+      class="transfer-btn double"
+    >
+      <<
+    </button>
+  </div>
+
+  <!-- Right List -->
+  <div class="list-container section">
+    @for (item of rightList; track $index) {
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        [checked]="item.selected"
+        (change)="toggleSelection(item)"
+      />
+      <span>{{ item.name }}</span>
+    </label>
+    }
+  </div>
+</div>

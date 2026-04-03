@@ -1,0 +1,123 @@
+<h2>Hi buddy, Register yourself using the form below !!</h2>
+
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  @for (field of registerFormConfig; track field.name) {
+
+  <div class="form-group fg-{{ field.name }}">
+    <label class="fg-label" [for]="field.name">{{ field.name }}:</label>
+
+    @if (field.inputType === 'select') {
+    <select [id]="field.name" [formControlName]="field.name">
+      <option value="" disabled>Select {{ field.name }}</option>
+      @for (option of field.options; track option.id) {
+      <option [value]="option.id">{{ option.title }}</option>
+      }
+    </select>
+    }
+
+    <!--  -->
+    @if (field.inputType !== 'select') {
+    <input
+      [type]="field.inputType"
+      [id]="field.name"
+      [formControlName]="field.name"
+    />
+    }
+
+    <!--  -->
+    @if ( registerForm.get(field.name)?.invalid &&
+    (registerForm.get(field.name)?.dirty ||
+    registerForm.get(field.name)?.touched) ) {
+    <div class="fg-error">
+      @if (registerForm.get(field.name)?.errors?.['required']) {
+      <small>{{ field.name }} is required.</small>
+      }
+      <!--  -->
+      @if (registerForm.get(field.name)?.errors?.['minlength']) {
+      <small
+        >{{ field.name | titlecase }} must be at least {{
+        registerForm.get(field.name)?.errors?.['minlength'].requiredLength }}
+        characters.</small
+      >
+      }
+      <!--  -->
+      @if (registerForm.get(field.name)?.errors?.['email']) {
+      <small>Please enter a valid email address.</small>
+      }
+      <!--  -->
+      @if (registerForm.get(field.name)?.errors?.['pattern']) {
+      <small>Invalid format for {{ field.name | titlecase }}.</small>
+      }
+    </div>
+    }
+  </div>
+  }
+
+  <!-- <div class="form-group">
+    <label for="name">Name:</label>
+    <input type="text" id="name" formControlName="name" />
+
+    @if (name?.invalid && (name?.dirty || name?.touched)) {
+    <div class="error">
+      @if (name?.errors?.['required']) {<small>Name is required.</small>} @if
+      (name?.errors?.['minlength']) {
+      <small
+        >{{ 'name' | titlecase }} must be at least {{
+        name?.errors?.['minlength'].requiredLength }} characters.</small
+      >
+      }
+    </div>
+    }
+  </div> -->
+
+  <!-- <div class="form-group">
+    <label for="email">Email:</label>
+    <input type="email" id="email" formControlName="email" />
+
+    @if (email?.invalid && (email?.dirty || email?.touched)) {
+    <div class="error">
+      @if (email?.errors?.['required']) {<small>Email is required.</small>} @if
+      (email?.errors?.['email']) {
+      <small>Please enter a valid email address.</small>
+      }
+    </div>
+    }
+  </div> -->
+
+  <!-- <div class="form-group">
+    <label for="enrolledCourseId">Enrolled Courses:</label>
+    <select id="enrolledCourseId" formControlName="enrolledCourseId">
+      <option value="" disabled>Select a course</option>
+      @for (course of courses; track course.id) {
+      <option [value]="course.id">{{ course.title }}</option>
+      }
+    </select>
+
+    @if (enrolledCourseId?.invalid && (enrolledCourseId?.dirty ||
+    enrolledCourseId?.touched)) {
+    <div class="error">
+      @if (enrolledCourseId?.errors?.['required']) {<small
+        >Enrolled course is required.</small
+      >}
+    </div>
+    }
+  </div> -->
+
+  <button type="submit" [disabled]="registerForm.invalid">Register</button>
+
+  @if (registrationSuccess) {
+  <div class="success">
+    <p>Thank you for registering! We will contact you soon.</p>
+  </div>
+  } @if (registrationError) {
+  <div class="error">
+    <p>There was an error in registration. Please try again later.</p>
+    <p>Error Details: {{ registrationError }}</p>
+  </div>
+  }
+</form>
+
+<p>==============================================================</p>
+<p>Rendering the json data:</p>
+<p>{{ registerForm.value | json }}</p>
+<p>==============================================================</p>

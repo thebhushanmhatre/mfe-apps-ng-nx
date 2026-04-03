@@ -1,0 +1,28 @@
+app-root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+}
+
+.mfe-app-container {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+}
+
+.remote-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 10px 20px 0 10px;
+  border-right: 1px solid #ccc;
+  list-style-type: none;
+  height: 100%;
+  margin: 0 10px 0;
+  a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+  }
+}

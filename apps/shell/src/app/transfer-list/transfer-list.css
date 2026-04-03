@@ -1,0 +1,17 @@
+.container {
+  display: flex;
+  margin: 40px;
+}
+
+.section {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.divider {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

@@ -1,0 +1,39 @@
+.counter-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.counter-count {
+  font-size: 60px;
+  text-align: center;
+  margin: 40px;
+}
+
+.counter-btn-group {
+  display: flex;
+  gap: 20px;
+}
+
+.counter-btn {
+  background: none;
+  border: solid 1px;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+#increment {
+  background-color: lightgreen;
+  border-color: green;
+}
+
+#decrement {
+  background-color: pink;
+  border-color: maroon;
+}
+
+#reset {
+  background-color: skyblue;
+  border-color: darkcyan;
+
+}
